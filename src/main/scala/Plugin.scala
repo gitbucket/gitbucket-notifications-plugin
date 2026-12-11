@@ -36,7 +36,10 @@ class Plugin extends gitbucket.core.plugin.Plugin {
     new Version("1.8.0"),
     new Version("1.9.0"),
     new Version("1.10.0"),
-    new Version("1.11.0")
+    new Version("1.11.0"),
+    new Version("1.12.0",
+      new LiquibaseMigration("update/gitbucket-notifications_1.12.xml")
+    )
   )
 
   override val controllers = Seq(

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changeSet>
+    <!-- Let NOTIFICATIONS_ACCOUNT follow an account rename (GitBucket 4.49.0) -->
+    <dropForeignKeyConstraint constraintName="IDX_NOTIFICATIONS_ACCOUNT_FK0" baseTableName="NOTIFICATIONS_ACCOUNT" />
+    <addForeignKeyConstraint constraintName="IDX_NOTIFICATIONS_ACCOUNT_FK0" baseTableName="NOTIFICATIONS_ACCOUNT" baseColumnNames="USER_NAME" referencedTableName="ACCOUNT" referencedColumnNames="USER_NAME" onUpdate="CASCADE"/>
+</changeSet>

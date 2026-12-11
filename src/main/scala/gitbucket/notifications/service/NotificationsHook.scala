@@ -17,11 +17,20 @@ import scala.concurrent.ExecutionContext.Implicits.global
 import scala.util.{Failure, Success}
 
 
-class AccountHook extends gitbucket.core.plugin.AccountHook {
+class AccountHook extends gitbucket.core.plugin.AccountHookV2 {
 
   override def deleted(userName: String)(implicit session: Session): Unit = {
     IssueNotifications.filter(_.notificationUserName === userName.bind).delete
     Watches.filter(_.notificationUserName === userName.bind).delete
+  }
+
+  // NOTIFICATIONS_ACCOUNT follows the rename by its foreign key (ON UPDATE CASCADE). ISSUE_NOTIFICATION and WATCH have
+  // no foreign keys, so both the repository owner and the notified user are updated here.
+  override def renamed(accountId: Long, oldUserName: String, newUserName: String)(implicit session: Session): Unit = {
+    IssueNotifications.filter(_.userName === oldUserName.bind).map(_.userName).update(newUserName)
+    IssueNotifications.filter(_.notificationUserName === oldUserName.bind).map(_.notificationUserName).update(newUserName)
+    Watches.filter(_.userName === oldUserName.bind).map(_.userName).update(newUserName)
+    Watches.filter(_.notificationUserName === oldUserName.bind).map(_.notificationUserName).update(newUserName)
   }
 
 }
